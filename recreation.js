@@ -584,5 +584,25 @@ if (/\/contact-us(?:\/index\.html|\/)?$/.test(location.pathname)) {
       <a href="mailto:honda@bubhandari.net?subject=${encodeURIComponent(role + ' enquiry')}">Email the ${role} office</a>
       <br><a href="tel:+919484956666">+91 94849 56666</a>
     </article>`).join('')}</div>`;
-  document.querySelector('main.dealer-page')?.append(leadership);
+  const contactPage = document.querySelector('main.dealer-page');
+  const enquiryCards = contactPage?.querySelector(':scope > .dealer-page-grid:has(> #booking)');
+  if (enquiryCards) {
+    const leadershipCards = leadership.querySelectorAll('article');
+    for (const [id, card] of [
+      ['booking', leadershipCards[2]], ['finance', leadershipCards[2]],
+      ['brochure', leadershipCards[2]], ['service', leadershipCards[3]]
+    ]) {
+      const anchor = document.createElement('span');
+      anchor.id = id;
+      anchor.className = 'leadership-contact-anchor';
+      card.prepend(anchor);
+    }
+    enquiryCards.replaceWith(leadership);
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.classList.contains('leadership-contact-anchor')) {
+      requestAnimationFrame(() => target.parentElement.scrollIntoView());
+    }
+  } else {
+    contactPage?.append(leadership);
+  }
 }

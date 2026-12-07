@@ -172,7 +172,9 @@ dialog.dealer-enquiry[open] { position: fixed; inset: 0; margin: auto; }
 .career-application #resume-instructions { margin: 0; font-size: .875rem; }
 body:has(.career-application) footer input[type="email"] { display: none; }
 body:has(.career-application) footer form:has(input[type="email"]) { display: none; }
-.dealer-leadership { margin-top: 36px; }
+.dealer-leadership { margin-top: 24px; }
+.dealer-leadership article, .leadership-contact-anchor { scroll-margin-top: 140px; }
+.leadership-contact-anchor { display: block; }
 .dealer-leadership h3 { margin: 12px 0 8px; }
 .dealer-leadership article p { font-size: 1rem; margin-bottom: 8px; }
 .leadership-avatar { display: inline-grid; place-items: center; min-width: 64px; height: 64px; padding: 0 8px; border-radius: 8px; background: #f8e9ec; color: #96001e; font-size: .85rem; font-weight: 700; }
