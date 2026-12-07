@@ -1,3 +1,80 @@
+(() => {
+  const key = 'bub-enquiry-prompt';
+  const delay = 10000;
+  let start = Date.now();
+  try {
+    const previous = sessionStorage.getItem(key);
+    if (previous === 'shown') return;
+    if (previous) start = Number(previous) || start;
+    sessionStorage.setItem(key, String(start));
+  } catch {
+    // The popup can still work when browser storage is disabled.
+  }
+
+  function showEnquiry() {
+    if (document.hidden || document.querySelector('dialog[open]')) {
+      window.setTimeout(showEnquiry, 1000);
+      return;
+    }
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'dealer-enquiry';
+    dialog.setAttribute('aria-labelledby', 'dealer-enquiry-title');
+    dialog.innerHTML = `
+      <form>
+        <button class="dealer-enquiry-close" type="button" aria-label="Close enquiry">×</button>
+        <h2 id="dealer-enquiry-title" tabindex="-1" autofocus>How can we help?</h2>
+        <label>What are you looking for?
+          <select name="service" required>
+            <option value="">Select a service</option>
+            <option>New vehicle or booking</option>
+            <option>Test ride</option>
+            <option>Service appointment</option>
+            <option>Insurance</option>
+            <option>Finance</option>
+            <option>Vehicle exchange</option>
+            <option>Parts and accessories</option>
+          </select>
+        </label>
+        <label>Preferred branch
+          <select name="branch">
+            <option>No preference</option>
+            <option>Camp</option>
+            <option>Viman Nagar</option>
+            <option>Bhawani Peth</option>
+            <option>Mundhwa</option>
+            <option>Baner NX</option>
+            <option>Yerwada</option>
+          </select>
+        </label>
+        <button class="dealer-enquiry-submit" type="submit">Continue to email</button>
+        <p>Opens an email draft you can send to our team. You can also <a href="tel:+919484956666">call us</a>.</p>
+      </form>`;
+
+    const form = dialog.querySelector('form');
+    dialog.querySelector('.dealer-enquiry-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const details = new FormData(form);
+      const service = details.get('service');
+      const branch = details.get('branch');
+      const subject = encodeURIComponent(`Website enquiry: ${service}`);
+      const body = encodeURIComponent(`Hello B.U. Bhandari Honda,\n\nI would like help with: ${service}\nPreferred branch: ${branch}\n\nThank you.`);
+      window.location.href = `mailto:honda@bubhandari.net?subject=${subject}&body=${body}`;
+      dialog.close();
+    });
+    document.body.append(dialog);
+    dialog.showModal();
+    try {
+      sessionStorage.setItem(key, 'shown');
+    } catch {
+      // Keep the current popup usable even without storage.
+    }
+  }
+
+  window.setTimeout(showEnquiry, Math.max(0, delay - (Date.now() - start)));
+})();
 const siteBase = new URL('.', document.currentScript.src).pathname;
 const officialPage = document.querySelector('.recreation-notice a').href;
 const header = document.querySelector('header');
