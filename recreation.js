@@ -1,5 +1,5 @@
 (() => {
-  const key = 'bub-enquiry-prompt';
+  const key = 'bub-enquiry-prompt-v2';
   const delay = 10000;
   let start = Date.now();
   try {
@@ -23,22 +23,44 @@
     dialog.innerHTML = `
       <form>
         <button class="dealer-enquiry-close" type="button" aria-label="Close enquiry">×</button>
-        <h2 id="dealer-enquiry-title" tabindex="-1" autofocus>How can we help?</h2>
-        <label>What are you looking for?
+        <h2 id="dealer-enquiry-title" tabindex="-1" autofocus>Make an enquiry</h2>
+        <label>Full name
+          <input name="name" type="text" autocomplete="name" maxlength="80" placeholder="Enter your name" required>
+        </label>
+        <label>What would you like to do?
           <select name="service" required>
-            <option value="">Select a service</option>
-            <option>New vehicle or booking</option>
-            <option>Test ride</option>
-            <option>Service appointment</option>
-            <option>Insurance</option>
-            <option>Finance</option>
-            <option>Vehicle exchange</option>
-            <option>Parts and accessories</option>
+            <option value="">Select an option</option>
+            <option>Book a vehicle</option>
+            <option>Book a test ride</option>
+            <option>Insurance enquiry</option>
+            <option>Service enquiry</option>
           </select>
         </label>
-        <label>Preferred branch
-          <select name="branch">
-            <option>No preference</option>
+        <label>Vehicle
+          <select name="vehicle" required>
+            <option value="">Select your vehicle</option>
+            <optgroup label="Scooters">
+              <option>Activa 110</option><option>Activa 125</option><option>Dio 110</option>
+              <option>Dio 125</option><option>ADV 160</option>
+            </optgroup>
+            <optgroup label="Motorcycles">
+              <option>Shine 100</option><option>Shine 100 DX</option><option>Shine 125</option>
+              <option>SP125</option><option>SP160</option><option>Livo</option><option>Unicorn</option>
+              <option>CB125 Hornet</option><option>Hornet 2.0</option><option>NX200</option><option>Rebel 300</option>
+            </optgroup>
+            <optgroup label="Electric scooters">
+              <option>Activa e:</option><option>QC1</option><option>QC3</option>
+            </optgroup>
+            <option>Other Honda model</option><option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Phone number
+          <input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national"
+                 pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+        </label>
+        <label>Preferred showroom location
+          <select name="branch" required>
+            <option value="">Select a branch</option>
             <option>Camp</option>
             <option>Viman Nagar</option>
             <option>Bhawani Peth</option>
@@ -57,10 +79,22 @@
     form.addEventListener('submit', event => {
       event.preventDefault();
       const details = new FormData(form);
+      const name = details.get('name').trim();
+      if (!name) {
+        const field = form.elements.namedItem('name');
+        field.value = '';
+        field.reportValidity();
+        return;
+      }
       const service = details.get('service');
-      const branch = details.get('branch');
       const subject = encodeURIComponent(`Website enquiry: ${service}`);
-      const body = encodeURIComponent(`Hello B.U. Bhandari Honda,\n\nI would like help with: ${service}\nPreferred branch: ${branch}\n\nThank you.`);
+      const body = encodeURIComponent([
+        `Name: ${name}`,
+        `Enquiry: ${service}`,
+        `Vehicle: ${details.get('vehicle')}`,
+        `Phone: ${details.get('phone')}`,
+        `Preferred showroom: ${details.get('branch')}`
+      ].join('\r\n'));
       window.location.href = `mailto:honda@bubhandari.net?subject=${subject}&body=${body}`;
       dialog.close();
     });

@@ -155,10 +155,10 @@ main [class*="__mediaFrame"][data-recreation-video].recreation-video-playing {
   background: #fff;
 }
 .dealer-enquiry::backdrop { background: #17171799; }
-.dealer-enquiry form { display: grid; gap: 16px; }
+.dealer-enquiry form { display: grid; gap: 12px; }
 .dealer-enquiry h2 { font-size: 1.5rem; line-height: 1.2; padding-right: 32px; }
 .dealer-enquiry label { display: grid; gap: 6px; font-weight: 600; }
-.dealer-enquiry select { width: 100%; min-height: 44px; padding: 8px; border: 1px solid #777; border-radius: 5px; background: #fff; color: #191919; font: inherit; }
+.dealer-enquiry input, .dealer-enquiry select { box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px; border: 1px solid #777; border-radius: 5px; background: #fff; color: #191919; font: inherit; }
 .dealer-enquiry-close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; background: transparent; color: #191919; font-size: 28px; cursor: pointer; }
 .dealer-enquiry-submit { min-height: 44px; padding: 9px 16px; border: 0; border-radius: 5px; background: #af0024; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .dealer-enquiry p { margin: 0; font-size: .875rem; line-height: 1.45; }
