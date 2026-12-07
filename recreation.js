@@ -1,3 +1,13 @@
+const dealershipPhone = {
+  display: '+91 98811 96633',
+  call: 'tel:+919881196633',
+  whatsapp: 'https://wa.me/919881196633',
+  sms: 'sms:+919881196633',
+};
+
+const dealershipMessageLinks =
+  `<a href="${dealershipPhone.whatsapp}">WhatsApp</a> · <a href="${dealershipPhone.sms}">SMS</a>`;
+
 function showPendingDelivery(event) {
   event.preventDefault();
   const form = event.currentTarget;
@@ -84,7 +94,7 @@ function showPendingDelivery(event) {
           </select>
         </label>
         <button class="dealer-enquiry-submit" type="submit">Submit</button>
-        <p>Online submissions are coming soon. For enquiries now, <a href="tel:+919484956666">call us</a>.</p>
+        <p>Online submissions are coming soon. For enquiries now, <a href="${dealershipPhone.call}">call us</a>, or reach us by ${dealershipMessageLinks}.</p>
         <output data-delivery-status role="status"></output>
       </form>`;
 
@@ -562,7 +572,7 @@ if (/\/contact-us(?:\/index\.html|\/)?$/.test(location.pathname)) {
       ${name ? `<p>${role}</p>` : ''}
       <p>${intro}</p>
       <a href="mailto:honda@bubhandari.net?subject=${encodeURIComponent(role + ' enquiry')}">Email the ${role} office</a>
-      <br><a href="tel:+919484956666">+91 94849 56666</a>
+      <br><a href="${dealershipPhone.call}">${dealershipPhone.display}</a>
     </article>`).join('')}</div>`;
   const contactPage = document.querySelector('main.dealer-page');
   const enquiryCards = contactPage?.querySelector(':scope > .dealer-page-grid:has(> #booking)');
@@ -584,5 +594,32 @@ if (/\/contact-us(?:\/index\.html|\/)?$/.test(location.pathname)) {
     }
   } else {
     contactPage?.append(leadership);
+  }
+}
+
+// Apply the shared contact number to phone links in the static page templates.
+for (const link of document.querySelectorAll('a[href^="tel:"]')) {
+  const digits = decodeURIComponent(link.getAttribute('href').slice(4)).replace(/\D/g, '');
+  if (!/^(?:91)?9484[89]\d{5}$/.test(digits)) continue;
+
+  link.href = dealershipPhone.call;
+  const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    node.textContent = node.textContent.replace(/(?:\+91[\s-]*)?9484[\s-]*[89](?:[\s-]*\d){5}/g, dealershipPhone.display);
+  }
+}
+
+for (const contact of document.querySelectorAll('.dealer-page-actions, footer p')) {
+  const call = contact.querySelector(`a[href="${dealershipPhone.call}"]`);
+  if (!call) continue;
+
+  const messages = document.createElement('span');
+  messages.innerHTML = dealershipMessageLinks;
+  if (contact.matches('.dealer-page-actions')) {
+    call.after(...messages.querySelectorAll('a'));
+  } else {
+    messages.prepend(' · ');
+    call.after(messages);
   }
 }
