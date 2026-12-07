@@ -163,3 +163,16 @@ main [class*="__mediaFrame"][data-recreation-video].recreation-video-playing {
 .dealer-enquiry-submit { min-height: 44px; padding: 9px 16px; border: 0; border-radius: 5px; background: #af0024; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .dealer-enquiry p { margin: 0; font-size: .875rem; line-height: 1.45; }
 .dealer-enquiry p a { color: #9f0020; text-decoration: underline; }
+
+dialog.dealer-enquiry[open] { position: fixed; inset: 0; margin: auto; }
+.career-application { margin-top: 32px; max-width: 640px; padding: clamp(16px, 4vw, 28px); border: 1px solid #e2e2e2; border-radius: 12px; }
+.career-application form { display: grid; gap: 14px; margin-top: 16px; }
+.career-application label { display: grid; gap: 6px; font-weight: 600; }
+.career-application input, .career-application select, .career-application textarea { box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #777; border-radius: 5px; color: #191919; background: #fff; font: inherit; }
+.career-application #resume-instructions { margin: 0; font-size: .875rem; }
+body:has(.career-application) footer input[type="email"] { display: none; }
+body:has(.career-application) footer form:has(input[type="email"]) { display: none; }
+.dealer-leadership { margin-top: 36px; }
+.dealer-leadership h3 { margin: 12px 0 8px; }
+.dealer-leadership article p { font-size: 1rem; margin-bottom: 8px; }
+.leadership-avatar { display: inline-grid; place-items: center; min-width: 64px; height: 64px; padding: 0 8px; border-radius: 8px; background: #f8e9ec; color: #96001e; font-size: .85rem; font-weight: 700; }

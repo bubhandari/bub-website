@@ -1,4 +1,5 @@
 (() => {
+  if (/\/careers(?:\/index\.html|\/)?$/.test(location.pathname)) return;
   const key = 'bub-enquiry-prompt-v2';
   const delay = 10000;
   let start = Date.now();
@@ -517,4 +518,71 @@ for (const [index, section] of [...document.querySelectorAll('footer [class*="__
 
   toggleFooter(section.classList.contains('defaultOpen'));
   button.addEventListener('click', () => toggleFooter(button.getAttribute('aria-expanded') === 'false'));
+}
+
+if (/\/careers(?:\/index\.html|\/)?$/.test(location.pathname)) {
+  const careers = document.querySelector('main .dealer-page');
+  if (careers) {
+    const application = document.createElement('section');
+    application.className = 'career-application';
+    application.innerHTML = `
+      <h2>Apply to B.U. Bhandari Honda</h2>
+      <form>
+        <label>Full name <input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Would you like to apply for
+          <select name="role" required>
+            <option value="">Select a role</option>
+            <option>Sales Executive</option><option>Service Advisor</option><option>Technician</option>
+            <option>Customer Relations Executive</option><option>Back Office / Operations</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Resume (PDF, DOC or DOCX)
+          <input name="resume" type="file" accept=".pdf,.doc,.docx" aria-describedby="resume-instructions" required>
+        </label>
+        <p id="resume-instructions">After the email draft opens, attach your resume before sending.</p>
+        <label>Where do you live? <textarea name="address" autocomplete="street-address" rows="2" maxlength="300" required></textarea></label>
+        <label>Highest education <input name="education" maxlength="120" required></label>
+        <label>Expected monthly salary (₹) <input name="salary" type="number" inputmode="numeric" min="0" max="10000000" required></label>
+        <button class="dealer-enquiry-submit" type="submit">Open application email</button>
+      </form>`;
+    careers.append(application);
+    application.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault();
+      const details = new FormData(event.currentTarget);
+      const resume = details.get('resume');
+      const subject = encodeURIComponent(`Careers application: ${details.get('role')}`);
+      const body = encodeURIComponent([
+        `Name: ${details.get('name').trim()}`,
+        `Applying for: ${details.get('role')}`,
+        `Residential address: ${details.get('address').trim()}`,
+        `Education: ${details.get('education').trim()}`,
+        `Expected monthly salary: ₹${details.get('salary')}`,
+        `Resume to attach: ${resume.name}`
+      ].join('\r\n'));
+      location.href = `mailto:honda@bubhandari.net?subject=${subject}&body=${body}`;
+    });
+  }
+}
+
+if (/\/contact-us(?:\/index\.html|\/)?$/.test(location.pathname)) {
+  const leadership = document.createElement('section');
+  leadership.className = 'dealer-leadership';
+  const contacts = [
+    ['MD', 'Managing Director', 'Deven Bhandari', 'Corporate and dealership leadership enquiries.'],
+    ['CEO', 'Chief Executive Officer', '', 'Business and dealership operations enquiries.'],
+    ['Sales', 'Sales Head', '', 'Showroom sales, vehicle bookings and test ride enquiries.'],
+    ['Service', 'Service Head', '', 'Workshop, servicing and after-sales support enquiries.'],
+    ['Insurance', 'Insurance Head', '', 'Two-wheeler insurance and renewal enquiries.']
+  ];
+  leadership.innerHTML = `<h2>Leadership contacts</h2><p>Use the dealership contact below and we’ll route your enquiry to the right office.</p><div class="dealer-page-grid">${contacts.map(([label, role, name, intro]) => `
+    <article>
+      <span class="leadership-avatar" aria-hidden="true">${label}</span>
+      <h3>${name || role}</h3>
+      ${name ? `<p>${role}</p>` : ''}
+      <p>${intro}</p>
+      <a href="mailto:honda@bubhandari.net?subject=${encodeURIComponent(role + ' enquiry')}">Email the ${role} office</a>
+      <br><a href="tel:+919484956666">+91 94849 56666</a>
+    </article>`).join('')}</div>`;
+  document.querySelector('main.dealer-page')?.append(leadership);
 }
