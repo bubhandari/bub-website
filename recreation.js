@@ -1,3 +1,16 @@
+function showPendingDelivery(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const name = form.elements.namedItem('name');
+  if (!name.value.trim()) {
+    name.value = '';
+    name.reportValidity();
+    return;
+  }
+  form.querySelector('[data-delivery-status]').textContent =
+    'Online submission is not available yet. Your details have not been sent.';
+}
+
 (() => {
   if (/\/careers(?:\/index\.html|\/)?$/.test(location.pathname)) return;
   const key = 'bub-enquiry-prompt-v2';
@@ -70,35 +83,15 @@
             <option>Yerwada</option>
           </select>
         </label>
-        <button class="dealer-enquiry-submit" type="submit">Continue to email</button>
-        <p>Opens an email draft you can send to our team. You can also <a href="tel:+919484956666">call us</a>.</p>
+        <button class="dealer-enquiry-submit" type="submit">Submit</button>
+        <p>Online submissions are coming soon. For enquiries now, <a href="tel:+919484956666">call us</a>.</p>
+        <output data-delivery-status role="status"></output>
       </form>`;
 
     const form = dialog.querySelector('form');
     dialog.querySelector('.dealer-enquiry-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => dialog.remove(), { once: true });
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const details = new FormData(form);
-      const name = details.get('name').trim();
-      if (!name) {
-        const field = form.elements.namedItem('name');
-        field.value = '';
-        field.reportValidity();
-        return;
-      }
-      const service = details.get('service');
-      const subject = encodeURIComponent(`Website enquiry: ${service}`);
-      const body = encodeURIComponent([
-        `Name: ${name}`,
-        `Enquiry: ${service}`,
-        `Vehicle: ${details.get('vehicle')}`,
-        `Phone: ${details.get('phone')}`,
-        `Preferred showroom: ${details.get('branch')}`
-      ].join('\r\n'));
-      window.location.href = `mailto:honda@bubhandari.net?subject=${subject}&body=${body}`;
-      dialog.close();
-    });
+    form.addEventListener('submit', showPendingDelivery);
     document.body.append(dialog);
     dialog.showModal();
     try {
@@ -540,28 +533,15 @@ if (/\/careers(?:\/index\.html|\/)?$/.test(location.pathname)) {
         <label>Resume (PDF, DOC or DOCX)
           <input name="resume" type="file" accept=".pdf,.doc,.docx" aria-describedby="resume-instructions" required>
         </label>
-        <p id="resume-instructions">After the email draft opens, attach your resume before sending.</p>
+        <p id="resume-instructions">You can select a resume here. Online applications and uploads are coming soon.</p>
         <label>Where do you live? <textarea name="address" autocomplete="street-address" rows="2" maxlength="300" required></textarea></label>
         <label>Highest education <input name="education" maxlength="120" required></label>
         <label>Expected monthly salary (₹) <input name="salary" type="number" inputmode="numeric" min="0" max="10000000" required></label>
-        <button class="dealer-enquiry-submit" type="submit">Open application email</button>
+        <button class="dealer-enquiry-submit" type="submit">Submit</button>
+        <output data-delivery-status role="status"></output>
       </form>`;
     careers.append(application);
-    application.querySelector('form').addEventListener('submit', event => {
-      event.preventDefault();
-      const details = new FormData(event.currentTarget);
-      const resume = details.get('resume');
-      const subject = encodeURIComponent(`Careers application: ${details.get('role')}`);
-      const body = encodeURIComponent([
-        `Name: ${details.get('name').trim()}`,
-        `Applying for: ${details.get('role')}`,
-        `Residential address: ${details.get('address').trim()}`,
-        `Education: ${details.get('education').trim()}`,
-        `Expected monthly salary: ₹${details.get('salary')}`,
-        `Resume to attach: ${resume.name}`
-      ].join('\r\n'));
-      location.href = `mailto:honda@bubhandari.net?subject=${subject}&body=${body}`;
-    });
+    application.querySelector('form').addEventListener('submit', showPendingDelivery);
   }
 }
 
