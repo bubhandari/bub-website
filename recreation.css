@@ -178,3 +178,26 @@ body:has(.career-application) footer form:has(input[type="email"]) { display: no
 .dealer-leadership h3 { margin: 12px 0 8px; }
 .dealer-leadership article p { font-size: 1rem; margin-bottom: 8px; }
 .leadership-avatar { display: inline-grid; place-items: center; min-width: 64px; height: 64px; padding: 0 8px; border-radius: 8px; background: #f8e9ec; color: #96001e; font-size: .85rem; font-weight: 700; }
+
+.hero-play {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #222;
+  color: white;
+  font-size: 18px;
+}
+.hero-play[hidden] { display: none !important; }
+main [class*="__mediaFrame"]:has(.hero-play) > .recreation-video {
+  pointer-events: auto;
+}
+main [class*="__mediaFrame"]:has(.hero-play).recreation-video-playing {
+  aspect-ratio: var(--hero-aspect);
+}
+@media (max-width: 600px) {
+  main [class*="__mediaFrame"]:has(.hero-play).recreation-video-playing {
+    aspect-ratio: var(--hero-aspect-mobile);
+  }
+}

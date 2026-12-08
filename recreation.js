@@ -366,7 +366,29 @@ for (const form of document.querySelectorAll('form[data-recreated-form], form:ha
 const banner = document.querySelector('main [class*="__mediaFrame"]');
 const mute = banner?.querySelector('button[class*="__videoAudioToggle"]');
 const videoUrl = banner?.dataset.recreationVideo;
-if (mute && videoUrl) {
+const playHero = banner?.querySelector('.hero-play');
+if (playHero && videoUrl) {
+  playHero.addEventListener('click', () => {
+    const video = document.createElement('video');
+    video.className = 'recreation-video';
+    video.playsInline = true;
+    video.controls = true;
+    video.src = videoUrl;
+    playHero.hidden = true;
+    const restorePoster = () => {
+      video.remove();
+      banner.classList.remove('recreation-video-playing');
+      playHero.hidden = false;
+    };
+    video.addEventListener('playing', () => {
+      banner.classList.add('recreation-video-playing');
+    });
+    video.addEventListener('ended', restorePoster, { once: true });
+    video.addEventListener('error', restorePoster, { once: true });
+    banner.prepend(video);
+    video.play().catch(restorePoster);
+  });
+} else if (mute && videoUrl) {
   const video = document.createElement('video');
   video.muted = true;
   video.autoplay = true;
