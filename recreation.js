@@ -581,15 +581,15 @@ if (/\/contact-us(?:\/index\.html|\/)?$/.test(location.pathname)) {
   const leadership = document.createElement('section');
   leadership.className = 'dealer-leadership';
   const contacts = [
-    ['MD', 'Managing Director', 'Deven Bhandari', 'Corporate and dealership leadership enquiries.'],
-    ['CEO', 'Chief Executive Officer', '', 'Business and dealership operations enquiries.'],
-    ['Sales', 'Sales Head', '', 'Showroom sales, vehicle bookings and test ride enquiries.'],
+    ['MD', 'Managing Director', 'Deven Bhandari', 'Corporate and dealership leadership enquiries.', 'deven-bhandari.webp'],
+    ['CEO', 'Chief Executive Officer', 'Umesh Borhade', 'Business and dealership operations enquiries.', 'umesh-borhade.webp'],
+    ['Sales', 'Sales Head', 'Akshay Nanaware', 'Showroom sales, vehicle bookings and test ride enquiries.', 'akshay-nanaware.webp'],
     ['Service', 'Service Head', '', 'Workshop, servicing and after-sales support enquiries.'],
     ['Insurance', 'Insurance Head', '', 'Two-wheeler insurance and renewal enquiries.']
   ];
-  leadership.innerHTML = `<h2>Leadership contacts</h2><p>Use the dealership contact below and we’ll route your enquiry to the right office.</p><div class="dealer-page-grid">${contacts.map(([label, role, name, intro]) => `
+  leadership.innerHTML = `<h2>Leadership contacts</h2><p>Use the dealership contact below and we’ll route your enquiry to the right office.</p><div class="dealer-page-grid">${contacts.map(([label, role, name, intro, portrait]) => `
     <article>
-      <span class="leadership-avatar" aria-hidden="true">${label}</span>
+      ${portrait ? `<img src="/bub-website/assets/contacts/${portrait}" alt="${name}" width="128" height="128" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;border-radius:.5rem;margin-bottom:.75rem">` : `<span class="leadership-avatar" aria-hidden="true">${label}</span>`}
       <h3>${name || role}</h3>
       ${name ? `<p>${role}</p>` : ''}
       <p>${intro}</p>
