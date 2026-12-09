@@ -606,12 +606,13 @@ if (/\/contact-us(?:\/index\.html|\/)?$/.test(location.pathname)) {
       </dl>
     </article>
     <article aria-labelledby="service-crm-heading">
-      <span class="leadership-avatar" aria-hidden="true">CRM</span>
+      <img src="/bub-website/assets/contacts/amruta-deepak-kekane.webp" alt="Amruta Deepak Kekane" width="128" height="128" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;border-radius:.5rem;margin-bottom:.75rem">
       <h3 id="service-crm-heading">Service CRM</h3>
       <dl>
-        <dt>Person name</dt><dd>Coming soon</dd>
+        <dt>Person name</dt><dd>Amruta Deepak Kekane</dd>
         <dt>Department</dt><dd>Service</dd>
-        <dt>Contact details</dt><dd>Coming soon</dd>
+        <dt>Contact details</dt>
+        <dd><a href="tel:+919881036633">+91 98810 36633</a><br><a href="mailto:service.care@bubhandari.net">service.care@bubhandari.net</a></dd>
       </dl>
     </article>
   </div>`;
