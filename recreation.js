@@ -595,7 +595,26 @@ if (/\/contact-us(?:\/index\.html|\/)?$/.test(location.pathname)) {
       <p>${intro}</p>
       <a href="mailto:honda@bubhandari.net?subject=${encodeURIComponent(role + ' enquiry')}">Email the ${role} office</a>
       <br><a href="${dealershipPhone.call}">${dealershipPhone.display}</a>
-    </article>`).join('')}</div>`;
+    </article>`).join('')}
+    <article aria-labelledby="sales-crm-heading">
+      <span class="leadership-avatar" aria-hidden="true">CRM</span>
+      <h3 id="sales-crm-heading">Sales CRM</h3>
+      <dl>
+        <dt>Person name</dt><dd>Coming soon</dd>
+        <dt>Department</dt><dd>Sales</dd>
+        <dt>Contact details</dt><dd>Coming soon</dd>
+      </dl>
+    </article>
+    <article aria-labelledby="service-crm-heading">
+      <span class="leadership-avatar" aria-hidden="true">CRM</span>
+      <h3 id="service-crm-heading">Service CRM</h3>
+      <dl>
+        <dt>Person name</dt><dd>Coming soon</dd>
+        <dt>Department</dt><dd>Service</dd>
+        <dt>Contact details</dt><dd>Coming soon</dd>
+      </dl>
+    </article>
+  </div>`;
   const contactPage = document.querySelector('main.dealer-page');
   const enquiryCards = contactPage?.querySelector(':scope > .dealer-page-grid:has(> #booking)');
   if (enquiryCards) {
