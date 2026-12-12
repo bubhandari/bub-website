@@ -17,8 +17,10 @@ function showPendingDelivery(event) {
     name.reportValidity();
     return;
   }
-  form.querySelector('[data-delivery-status]').textContent =
-    'Online submission is not available yet. Your details have not been sent.';
+  const status = form.querySelector('[data-delivery-status]');
+  status.hidden = false;
+  status.textContent = 'Your details were not sent. Online submission is currently unavailable.';
+  status.focus();
 }
 
 (() => {
@@ -94,8 +96,8 @@ function showPendingDelivery(event) {
           </select>
         </label>
         <button class="dealer-enquiry-submit" type="submit">Submit</button>
+        <output data-delivery-status role="status" tabindex="-1" hidden></output>
         <p>Online submissions are coming soon. For enquiries now, <a href="${dealershipPhone.call}">call us</a>, or reach us by ${dealershipMessageLinks}.</p>
-        <output data-delivery-status role="status"></output>
       </form>`;
 
     const form = dialog.querySelector('form');
@@ -570,7 +572,7 @@ if (/\/careers(?:\/index\.html|\/)?$/.test(location.pathname)) {
         <label>Highest education <input name="education" maxlength="120" required></label>
         <label>Expected monthly salary (₹) <input name="salary" type="number" inputmode="numeric" min="0" max="10000000" required></label>
         <button class="dealer-enquiry-submit" type="submit">Submit</button>
-        <output data-delivery-status role="status"></output>
+        <output data-delivery-status role="status" tabindex="-1" hidden></output>
       </form>`;
     careers.append(application);
     application.querySelector('form').addEventListener('submit', showPendingDelivery);
