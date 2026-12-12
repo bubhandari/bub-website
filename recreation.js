@@ -584,17 +584,24 @@ if (/\/contact-us(?:\/index\.html|\/)?$/.test(location.pathname)) {
     ['MD', 'Managing Director', 'Deven Bhandari', 'Corporate and dealership leadership enquiries.', 'deven-bhandari.webp'],
     ['CEO', 'Chief Executive Officer', 'Umesh Borhade', 'Business and dealership operations enquiries.', 'umesh-borhade.webp'],
     ['Sales', 'Sales Head', 'Akshay Nanaware', 'Showroom sales, vehicle bookings and test ride enquiries.', 'akshay-nanaware.webp'],
-    ['Service', 'Service Head', '', 'Workshop, servicing and after-sales support enquiries.'],
-    ['Insurance', 'Insurance Head', '', 'Two-wheeler insurance and renewal enquiries.']
+    ['Service', 'Service Head', '', 'Workshop, servicing and after-sales support enquiries.']
   ];
+  const contactAction = (href, label, type) => {
+    const icon = type === 'phone'
+      ? '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 2.1L7.7 9.9a16 16 0 0 0 6.4 6.4l1.3-1.3a2 2 0 0 1 2.1-.5l2.8.4a2 2 0 0 1 1.7 2z"/>'
+      : '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>';
+    return `<a class="bub-contact-action" href="${href}" aria-label="${label}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>${type === 'phone' ? 'Call' : 'Email'}</a>`;
+  };
   leadership.innerHTML = `<h2>Leadership contacts</h2><p>Use the dealership contact below and we’ll route your enquiry to the right office.</p><div class="dealer-page-grid">${contacts.map(([label, role, name, intro, portrait]) => `
     <article>
       ${portrait ? `<img src="/bub-website/assets/contacts/${portrait}" alt="${name}" width="128" height="128" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;border-radius:.5rem;margin-bottom:.75rem">` : `<span class="leadership-avatar" aria-hidden="true">${label}</span>`}
       <h3>${name || role}</h3>
       ${name ? `<p>${role}</p>` : ''}
       <p>${intro}</p>
-      <a href="mailto:honda@bubhandari.net?subject=${encodeURIComponent(role + ' enquiry')}">Email the ${role} office</a>
-      <br><a href="${dealershipPhone.call}">${dealershipPhone.display}</a>
+      <div class="bub-contact-actions">
+        ${contactAction(dealershipPhone.call, 'Call the ' + role + ' office at ' + dealershipPhone.display, 'phone')}
+        ${contactAction('mailto:honda@bubhandari.net?subject=' + encodeURIComponent(role + ' enquiry'), 'Email the ' + role + ' office', 'email')}
+      </div>
     </article>`).join('')}
     <article aria-labelledby="sales-crm-heading">
       <span class="leadership-avatar" aria-hidden="true">CRM</span>
@@ -612,7 +619,7 @@ if (/\/contact-us(?:\/index\.html|\/)?$/.test(location.pathname)) {
         <dt>Person name</dt><dd>Amruta Deepak Kekane</dd>
         <dt>Department</dt><dd>Service</dd>
         <dt>Contact details</dt>
-        <dd><a href="tel:+919881036633">+91 98810 36633</a><br><a href="mailto:service.care@bubhandari.net">service.care@bubhandari.net</a></dd>
+        <dd><div class="bub-contact-actions">${contactAction('tel:+919881036633', 'Call Service CRM at +91 98810 36633', 'phone')}${contactAction('mailto:service.care@bubhandari.net', 'Email Service CRM', 'email')}</div></dd>
       </dl>
     </article>
   </div>`;
